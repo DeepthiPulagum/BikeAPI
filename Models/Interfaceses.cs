@@ -2,6 +2,20 @@
 
 namespace BikeAPI.Models
 {
+    public interface IOrders
+    {
+        Task<IEnumerable<Orders>> GetOrders();
+        Task<Orders> GetOrdersByID(int id);
+        Task<Orders> CreateOrder(Orders order, Order_items order_Items);
+        Task<Orders> UpdateOrder(Orders order, Order_items order_Items);
+        Task<Orders> DeleteOrder(int id);
+        Task<IEnumerable<Customers>> GetCustomers();
+        Task<Customers> GetCustomersByID(int id);
+        Task<Customers> InsertCustomer(Customers customer);
+        Task<Customers> UpdateCustomer(Customers customer);
+        Task<Customers> DeleteCustomer(int id);
+
+    }
     public interface IStores
     {
         Task<IEnumerable<Stores>> GetStores();

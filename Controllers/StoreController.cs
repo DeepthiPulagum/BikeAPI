@@ -82,7 +82,7 @@ namespace BikeAPI.Controllers
             }
         }
 
-        [HttpGet ("{int id}")]
+        [HttpGet]
         public async Task<ActionResult> GetStoreById( int id)
         {
             try
@@ -150,25 +150,25 @@ namespace BikeAPI.Controllers
             }
         }
 
-        //[HttpGet("{name string}")]
-        //public async Task<ActionResult> searchByCity(string name)
-        //{
-        //    try
-        //    {
-        //        if (name == null)
-        //        {
-        //            return BadRequest();
-        //        }
-        //        else
-        //        {
-        //            var searchname = await _Stores.GetStoreByCity(name);
-        //            return Ok(searchname);
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
-        //    }
-        //}
+        [HttpGet("searchByCity")]
+        public async Task<ActionResult> searchByCity(string name)
+        {
+            try
+            {
+                if (name == null)
+                {
+                    return BadRequest();
+                }
+                else
+                {
+                    var searchname = await _Stores.GetStoreByCity(name);
+                    return Ok(searchname);
+                }
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
+            }
+        }
     }
 }

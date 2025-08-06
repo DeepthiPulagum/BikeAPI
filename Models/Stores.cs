@@ -77,9 +77,11 @@ namespace BikeAPI.Models
             
         }
 
-        public Task<Stores> OpenStore(Stores store)
+        public async Task<Stores> OpenStore(Stores store)
         {
-            throw new NotImplementedException();
+            var results = await applicationDBContext.Stores.AddAsync(store);
+            await applicationDBContext.SaveChangesAsync();
+            return results.Entity;
         }
 
         public async Task<Stores> UpdateStoreById(Stores storeDetails)
